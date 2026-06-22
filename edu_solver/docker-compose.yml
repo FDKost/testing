@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  solver:
+    build: .
+    env_file: .env
+    environment:
+      - PLAYWRIGHT_HEADLESS=true
+    command: ["--task-url", "${TASK_URL}"]
+    volumes:
+      - ./solution:/app/solution
